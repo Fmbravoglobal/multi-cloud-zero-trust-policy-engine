@@ -1,0 +1,44 @@
+name: Multi-Cloud Zero Trust Policy Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Show repository structure
+        run: |
+          pwd
+          ls -R
+
+      - name: Validate app files
+        run: |
+          test -f app/main.py
+          test -f app/requirements.txt
+          echo "Application files are present."
+
+      - name: Validate Terraform files
+        run: |
+          test -f terraform/main.tf
+          test -f terraform/variables.tf
+          test -f terraform/outputs.tf
+          echo "Terraform files are present."
+
+      - name: Validate workflow file
+        run: |
+          test -f .github/workflows/security-pipeline.yml
+          echo "Workflow file is present."
+
+      - name: Pipeline completed
+        run: echo "Multi-cloud Zero Trust policy pipeline completed successfully."
